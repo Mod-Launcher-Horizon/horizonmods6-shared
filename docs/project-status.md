@@ -75,3 +75,23 @@ ceny orientacyjne, do sprawdzenia u dostawców.
 - Pamięć projektu Claude: `C:\Users\jedrzej\.claude\projects\C--ProjectGTA\memory\`.
 - `C:\ProjectGTA\ViceMods` to stary lokalny checkout (gałąź `import`), nie ruszany.
 - Stare repozytoria usunięte; jeśli potrzebny dostęp do `gh repo delete` w przyszłości: `gh auth refresh -h github.com -s delete_repo`.
+
+## 9. Aktualizacja: odświeżenie UI (po pierwszej sesji)
+Wszystko poniżej jest na lokalnej gałęzi `feat/ui-refresh` w trzech repozytoriach (nie wypchnięte). Kopie zapasowe: tagi `backup-2026-12-12-steam-style` i `backup-2026-12-12-polish-2` (powrót: `git checkout <tag>`).
+- Paleta fioletowa pod logo (`brand/logo-master.png`), motywy Violet/Midnight/Dusk, poświata tylko na Launch i aktywnej zakładce.
+- Rama w stylu Steam: górne zakładki, lista po lewej, pasek statusu; okno bez ramki, własny pasek tytułu z przyciskami (też w onboardingu).
+- Gra: wybór dowolnego pliku `.exe` (komenda `hz_game_add_folder`, kategoria sklepu `manual`), ikona gry czytana z exe i pokazana od razu; nazwa pliku jest zapamiętywana per folder.
+- Okładki modów generowane (`coverArt` w `@horizon/ui`), pierścień orbity jako postęp Launch, karta gry w prawym panelu, Settings jako karty, Sign-in jako karta.
+- Strona www: ta sama paleta i generator okładek, poświata w tle, logo w podglądzie.
+- Poprawione błędy: pasek górny nie mieścił się na stronach z przyciskiem Launch (przyciski okna wypadały), przewijanie dokumentu, zakleszczenie mutexa w `running_probe`, `statusColor` wskazywał usunięty token.
+- Testy po zmianach: Rust 152, UI aplikacji 25, strona 23, shared 10.
+- **Visual checks:** zrzuty robi headless Edge przez DevTools (skrypt tymczasowy, nie w repo). Uwaga: bez GPU (`--disable-gpu`) strona ze `backdrop-filter` renderuje się pusta. To artefakt zrzutów, nie błąd strony.
+- Nie zrobione: przeciąganie plików `.hzpack` na okno, test klikania przycisków okna, ekran Bundles.
+
+### Aktualizacja (runda 2)
+- Wybór folderu gry (exe i baner znajdowane po bajtach, także po zmianie nazwy), baner gry w Home, przykładowe mody (Settings → Demo i Discover offline).
+- Panel szczegółów moda jako kolumna na całą wysokość po prawej, okna modalne renderowane na body, własne scrollbary, animacje fade-in, gwiazda orbity jedzie od początku linii, pierścień planety za księżycem.
+- Ukryty tekst o buildzie/Atlasie, logo usunięte z paska tytułu.
+- Testy: Rust 158, UI 26, strona 23. Tagi kopii: backup-2026-12-12-polish-2..5 (lokalnie).
+- Strona www: landing page z prawdziwymi zrzutami aplikacji (galeria z zakładkami), sekcje "How it works", FAQ i końcowe wezwanie do pobrania; sprawdzona na 1280 px i 390 px (bez poziomego przewijania). Zrzuty w `web/site/public/shots`.
+- Discover: wyróżniony mod (spotlight), poziome rzędy kart, bogatsze karty (rodzaj, ocena, opis, liczba instalacji). Home: nagłówek "Your mods". Strona: nowy wygląd "orbit", przeprojektowane Download i Creators, zrzuty w galerii odświeżone.
