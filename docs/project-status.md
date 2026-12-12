@@ -87,3 +87,9 @@ Wszystko poniżej jest na lokalnej gałęzi `feat/ui-refresh` w trzech repozytor
 - Testy po zmianach: Rust 152, UI aplikacji 25, strona 23, shared 10.
 - **Visual checks:** zrzuty robi headless Edge przez DevTools (skrypt tymczasowy, nie w repo). Uwaga: bez GPU (`--disable-gpu`) strona ze `backdrop-filter` renderuje się pusta. To artefakt zrzutów, nie błąd strony.
 - Nie zrobione: przeciąganie plików `.hzpack` na okno, test klikania przycisków okna, ekran Bundles.
+
+### Aktualizacja (runda 2)
+- Wybór folderu gry (exe i baner znajdowane po bajtach, także po zmianie nazwy), baner gry w Home, przykładowe mody (Settings → Demo i Discover offline).
+- Panel szczegółów moda jako kolumna na całą wysokość po prawej, okna modalne renderowane na body, własne scrollbary, animacje fade-in, gwiazda orbity jedzie od początku linii, pierścień planety za księżycem.
+- Ukryty tekst o buildzie/Atlasie, logo usunięte z paska tytułu.
+- Testy: Rust 158, UI 26, strona 23. Tagi kopii: backup-2026-12-12-polish-2..5 (lokalnie).

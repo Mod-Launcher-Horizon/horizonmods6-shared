@@ -14,8 +14,15 @@ Identity comes from the neon **H-orbit logo** (`brand/logo-master.png`): violet 
 - Top tabs: Home, Discover, Garage, Workshop; search pill (Ctrl K), settings gear, account avatar.
 - Left list on library-like pages (hidden on Discover, Workshop, Settings, Sign-in): game entry, Tools (Sequence, Loadouts, Updates, Transfers), installed mods with on/off dot.
 - Bottom status bar: "+ Add a mod", Downloads progress, game and Atlas state.
-- Right panel: selected mod details; with nothing selected it shows the game card (icon in an orbit ring, build, path, "Choose game .exe").
+- Right panel: a full-height column flush with the app's right edge (portal into the shell's `#panel-slot`), fades/slides in; shows the selected mod, or the game card (icon in an orbit ring, store, path, "Choose game folder") when nothing is selected. Discover's detail drawer and all modals render on `<body>` with the same geometry (between the bars, flush right) because a fixed overlay inside an animated page would be sized by that page.
 - The ambient background (violet/magenta radial glows) is on the content area only.
+
+## Details
+- Scrollbars are custom (slim, indigo, violet on hover) in the app and the site.
+- Page entrance is a short fade/slide; everything animated is disabled under `prefers-reduced-motion`.
+- No build or Atlas text in the UI (the game version is fixed). The title bar shows the name only.
+- The game is chosen by folder; its exe and banner are found by content (PE header + publisher marker; 16:9 PNG header), never by file name.
+- Discover shows sample mods while the server is unreachable and nothing is cached; Settings → Demo installs placeholder mods into the Garage.
 
 ## Motifs
 - **Orbit ring** (`OrbitRing`): progress around the game icon during Launch (applying 25%, verifying 55%, starting 85%, running 100%), star at the progress point.
