@@ -75,3 +75,15 @@ ceny orientacyjne, do sprawdzenia u dostawców.
 - Pamięć projektu Claude: `C:\Users\jedrzej\.claude\projects\C--ProjectGTA\memory\`.
 - `C:\ProjectGTA\ViceMods` to stary lokalny checkout (gałąź `import`), nie ruszany.
 - Stare repozytoria usunięte; jeśli potrzebny dostęp do `gh repo delete` w przyszłości: `gh auth refresh -h github.com -s delete_repo`.
+
+## 9. Aktualizacja: odświeżenie UI (po pierwszej sesji)
+Wszystko poniżej jest na lokalnej gałęzi `feat/ui-refresh` w trzech repozytoriach (nie wypchnięte). Kopie zapasowe: tagi `backup-2026-12-12-steam-style` i `backup-2026-12-12-polish-2` (powrót: `git checkout <tag>`).
+- Paleta fioletowa pod logo (`brand/logo-master.png`), motywy Violet/Midnight/Dusk, poświata tylko na Launch i aktywnej zakładce.
+- Rama w stylu Steam: górne zakładki, lista po lewej, pasek statusu; okno bez ramki, własny pasek tytułu z przyciskami (też w onboardingu).
+- Gra: wybór dowolnego pliku `.exe` (komenda `hz_game_add_folder`, kategoria sklepu `manual`), ikona gry czytana z exe i pokazana od razu; nazwa pliku jest zapamiętywana per folder.
+- Okładki modów generowane (`coverArt` w `@horizon/ui`), pierścień orbity jako postęp Launch, karta gry w prawym panelu, Settings jako karty, Sign-in jako karta.
+- Strona www: ta sama paleta i generator okładek, poświata w tle, logo w podglądzie.
+- Poprawione błędy: pasek górny nie mieścił się na stronach z przyciskiem Launch (przyciski okna wypadały), przewijanie dokumentu, zakleszczenie mutexa w `running_probe`, `statusColor` wskazywał usunięty token.
+- Testy po zmianach: Rust 152, UI aplikacji 25, strona 23, shared 10.
+- **Visual checks:** zrzuty robi headless Edge przez DevTools (skrypt tymczasowy, nie w repo). Uwaga: bez GPU (`--disable-gpu`) strona ze `backdrop-filter` renderuje się pusta. To artefakt zrzutów, nie błąd strony.
+- Nie zrobione: przeciąganie plików `.hzpack` na okno, test klikania przycisków okna, ekran Bundles.
