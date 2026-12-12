@@ -1,0 +1,27 @@
+/* HorizonMods "Tidewater" tokens. Rule: every neutral shares one hue (dark bay, ~195deg);
+   one warm accent (--hz-coral) is reserved for Launch and the sun mark. */
+:root {
+  --hz-bg: #071419;
+  --hz-side: #0a1a20;
+  --hz-panel: #0e232a;
+  --hz-panel-2: #133039;
+  --hz-line: #1d3a43;
+  --hz-line-soft: #153038;
+  --hz-text: #e7f3f2;
+  --hz-text-2: #c7dcdd;
+  --hz-muted: #8ca9af;
+  --hz-off: #2a4750;
+  --hz-teal: #2fd6be;
+  --hz-on-teal: #04201c;
+  --hz-coral: #ff7b5a;
+  --hz-on-coral: #1b0c08;
+  --hz-amber: #e9b25b;
+  --hz-danger: #f0706b;
+  --hz-sand: #f3d9b1;
+  --hz-radius-s: 8px;
+  --hz-radius-m: 10px;
+  --hz-radius-l: 14px;
+  --hz-font-display: "Sora", system-ui, sans-serif;
+  --hz-font-body: "Manrope", system-ui, sans-serif;
+  --hz-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

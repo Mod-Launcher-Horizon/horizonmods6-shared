@@ -1,0 +1,7 @@
+{
+  "name": "horizonmods-shared",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "pnpm -r test", "typecheck": "pnpm -r typecheck" },
+  "packageManager": "pnpm@12.25.1"
+}

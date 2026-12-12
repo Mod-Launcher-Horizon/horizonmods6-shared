@@ -1,0 +1,5 @@
+packages:
+  - contracts
+  - ui
+allowBuilds:
+  esbuild: true
