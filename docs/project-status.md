@@ -93,3 +93,4 @@ Wszystko poniżej jest na lokalnej gałęzi `feat/ui-refresh` w trzech repozytor
 - Panel szczegółów moda jako kolumna na całą wysokość po prawej, okna modalne renderowane na body, własne scrollbary, animacje fade-in, gwiazda orbity jedzie od początku linii, pierścień planety za księżycem.
 - Ukryty tekst o buildzie/Atlasie, logo usunięte z paska tytułu.
 - Testy: Rust 158, UI 26, strona 23. Tagi kopii: backup-2026-12-12-polish-2..5 (lokalnie).
+- Strona www: landing page z prawdziwymi zrzutami aplikacji (galeria z zakładkami), sekcje "How it works", FAQ i końcowe wezwanie do pobrania; sprawdzona na 1280 px i 390 px (bez poziomego przewijania). Zrzuty w `web/site/public/shots`.
