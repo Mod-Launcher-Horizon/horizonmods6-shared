@@ -1,5 +1,7 @@
 # horizonmods6-shared
 
+MIT licensed, see [LICENSE](LICENSE).
+
 Packages and documentation shared by the HorizonMods desktop app and platform. Mounted as the
 `shared/` submodule of `horizonmods6-app` and `horizonmods6-backend`.
 
