@@ -35,4 +35,4 @@ Sora (display), Manrope (body), JetBrains Mono (labels). Do not use Pricedown or
 ## Process notes
 - Mockups were iterated four times in Claude Design; the user rejected "vibecoded" looks (rainbow palettes, retro, gimmicks) in favour of one harmonious hue family.
 - Inspiration was taken from the principles of other launchers (ambient glow, rich detail panel, real artwork, roomy spacing, Steam-like frame), not from their assets or code.
-- Headless Edge + DevTools protocol is used to screenshot screens (see `docs/project-status.md`, "Visual checks").
+- Headless Edge + DevTools protocol is used to screenshot screens.
