@@ -45,6 +45,12 @@ const Tunable = z.discriminatedUnion("kind", [
   }),
 ]);
 
+/**
+ * How a `hook` pack (a mod loader or launcher) starts the game. The app knows no concrete loader: it runs `exe`
+ * (a file of the pack that a place rule installs) with `args`, then the game executable as the last argument.
+ */
+const Launch = z.object({ exe: relPath, args: z.array(z.string().min(1).max(200)).max(16).default([]) }).strict();
+
 export const PackManifest = z
   .object({
     ident: z.string().regex(IDENT_RE),
@@ -61,6 +67,7 @@ export const PackManifest = z
     place: z.array(Place).default([]),
     entry: z.array(z.object({ file: relPath, kind: z.enum(["pulse", "script"]) })).default([]),
     tunables: z.array(Tunable).default([]),
+    launch: Launch.optional(),
   })
   .strict();
 export type PackManifest = z.infer<typeof PackManifest>;
@@ -93,6 +100,11 @@ function semanticIssues(m: PackManifest): PackIssue[] {
     if (t.kind === "number" && (t.min > t.max || t.default < t.min || t.default > t.max)) out.push({ code: "bad_default", path: `tunables.${i}.default`, message: "default must lie within min..max" });
   }
   if (new Set(m.tunables.map((t) => t.key)).size !== m.tunables.length) out.push({ code: "dup_tunable", path: "tunables", message: "duplicate tunable key" });
+  if (m.launch) {
+    if (m.class !== "hook") out.push({ code: "launch_class", path: "launch", message: "only a hook pack can declare launch" });
+    const placed = m.place.some((p) => p.dest !== null && p.src === m.launch!.exe);
+    if (!placed) out.push({ code: "launch_unplaced", path: "launch.exe", message: `${m.launch.exe} must be a file listed in place with a game destination` });
+  }
   if (m.class === "plugin" && m.entry.length === 0) out.push({ code: "plugin_entry", path: "entry", message: "a plugin pack needs at least one entry" });
   return out;
 }
