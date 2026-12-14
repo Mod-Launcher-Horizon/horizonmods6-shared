@@ -18,6 +18,8 @@ export const ModSummary = z.object({
   installs: z.number().int().nonnegative(),
   rating: z.number().min(0).max(5).nullable(),
   nsfw: z.boolean().default(false),
+  /** Address of the first approved screenshot, or null when there is none or the mod is for adults. */
+  cover: z.string().nullable().default(null),
 });
 export type ModSummary = z.infer<typeof ModSummary>;
 
