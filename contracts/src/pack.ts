@@ -51,6 +51,17 @@ const Tunable = z.discriminatedUnion("kind", [
  */
 const Launch = z.object({ exe: relPath, args: z.array(z.string().min(1).max(200)).max(16).default([]) }).strict();
 
+/**
+ * What a pack is made for, e.g. a shader cache built for one graphics vendor. Absent or an empty list = any. The app warns
+ * (it does not refuse) when this computer does not match.
+ */
+const Requires = z
+  .object({
+    gpu: z.array(z.enum(["nvidia", "amd"])).max(2).default([]),
+    os: z.array(z.enum(["windows", "linux", "macos"])).max(3).default([]),
+  })
+  .strict();
+
 export const PackManifest = z
   .object({
     ident: z.string().regex(IDENT_RE),
@@ -68,6 +79,7 @@ export const PackManifest = z
     entry: z.array(z.object({ file: relPath, kind: z.enum(["pulse", "script"]) })).default([]),
     tunables: z.array(Tunable).default([]),
     launch: Launch.optional(),
+    requires: Requires.optional(),
   })
   .strict();
 export type PackManifest = z.infer<typeof PackManifest>;
@@ -100,6 +112,9 @@ function semanticIssues(m: PackManifest): PackIssue[] {
     if (t.kind === "number" && (t.min > t.max || t.default < t.min || t.default > t.max)) out.push({ code: "bad_default", path: `tunables.${i}.default`, message: "default must lie within min..max" });
   }
   if (new Set(m.tunables.map((t) => t.key)).size !== m.tunables.length) out.push({ code: "dup_tunable", path: "tunables", message: "duplicate tunable key" });
+  if (m.requires && (new Set(m.requires.gpu).size !== m.requires.gpu.length || new Set(m.requires.os).size !== m.requires.os.length)) {
+    out.push({ code: "requires_dup", path: "requires", message: "gpu and os values must not repeat" });
+  }
   if (m.launch) {
     if (m.class !== "hook") out.push({ code: "launch_class", path: "launch", message: "only a hook pack can declare launch" });
     const placed = m.place.some((p) => p.dest !== null && p.src === m.launch!.exe);
