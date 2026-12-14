@@ -87,7 +87,7 @@ tokeny CI.
 ZIP zawierający `pack.json` + pliki + dokumentację. Własne pola (przykład nazw): `ident` (`<autor>/<slug>`), `rev` (semver),
 `blurb` (≤160 zn., kredytuje autora oryginału), `credits[]`, `licence`, `class` (`plugin|asset|hook|bundle`), `topics[]`,
 `target{game:"gta6", builds[]}`, `needs[]` (zależności), `clashes[]`, `place[]` (reguły `src → dest`, dest `null` = tylko w paczce),
-`entry[]` (punkty wejścia natywne), `tunables[]` (opcje konfiguracji). Walidator w Rust (WASM na platformie) – nowy, własny schemat.
+`entry[]` (punkty wejścia natywne), `tunables[]` (opcje konfiguracji). Paczka `hook` (loader lub launcher) może dodać `launch{exe,args[]}`: `exe` to plik paczki z reguły `place` (dest ≠ null); aplikacja uruchamia go z `args`, a ścieżką gry jako ostatnim argumentem. Inne klasy nie mogą mieć `launch`. Walidator w Rust (WASM na platformie) – nowy, własny schemat.
 
 ## 4. Platforma webowa (Cloudflare Workers)
 **gateway** (API): katalog/wyszukiwanie, konta, twórcy, media, moderacja, egzekwowanie, raporty awarii, użycie, OpenAPI, RPC.
