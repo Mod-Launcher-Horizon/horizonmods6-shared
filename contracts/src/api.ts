@@ -39,6 +39,11 @@ export const ModDetail = ModSummary.extend({
   description: z.string(),
   versions: z.array(ModVersion),
   needs: z.array(z.object({ ident: z.string(), range: z.string() })),
+  // From the newest published version's pack.json (schema 2 fields are absent for older packs): shown before installing.
+  licence: z.string().optional(),
+  permissions: z.array(z.string()).optional(),
+  features: z.record(z.string(), z.boolean()).optional(),
+  source: z.object({ repo: z.string(), commit: z.string() }).optional(),
 });
 export type ModDetail = z.infer<typeof ModDetail>;
 
