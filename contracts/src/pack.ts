@@ -1,7 +1,6 @@
 // `.hzpack` manifest (`pack.json`): the HorizonMods package format.
 // Rust twin: hz-pack in horizonmods6-app. Both are tested against fixtures/packs.
 import semver from "semver";
-import licences from "../licences.json" with { type: "json" };
 import { z } from "zod";
 
 export const IDENT_RE = /^[a-z0-9][a-z0-9-]{1,38}\/[a-z0-9][a-z0-9-]{1,48}$/;
@@ -63,9 +62,6 @@ const Requires = z
   })
   .strict();
 
-/** The licences a pack may declare, as SPDX identifiers. One list, read by this validator and by the app's Rust one. */
-export const LICENCES: readonly string[] = licences;
-
 export const PackManifest = z
   .object({
     ident: z.string().regex(IDENT_RE),
@@ -73,7 +69,7 @@ export const PackManifest = z
     rev: z.string().refine((v) => semver.valid(v) !== null, "must be semver"),
     blurb: z.string().min(1).max(160),
     credits: z.array(Credit).min(1),
-    licence: z.string().refine((v) => LICENCES.includes(v), "must be one of the supported licences (SPDX identifiers)"),
+    licence: z.string().min(1).max(60),
     class: PackClass,
     topics: z.array(z.string().regex(/^[a-z0-9-]{2,24}$/)).max(12).default([]),
     target: z.object({ game: z.literal("gta6"), builds: z.array(z.string().regex(BUILD_RE)).min(1) }),
