@@ -54,12 +54,15 @@ const Launch = z.object({ exe: relPath, args: z.array(z.string().min(1).max(200)
 
 /**
  * What a pack is made for, e.g. a shader cache built for one graphics vendor. Absent or an empty list = any. The app warns
- * (it does not refuse) when this computer does not match.
+ * (it does not refuse) when this computer does not match. `ports` names the game ports the pack works with, by their short
+ * lower-case name (kelvaroq, darner, ...); a person running another port gets the warning. The names are not a fixed list, so a
+ * new port needs no change here.
  */
 const Requires = z
   .object({
     gpu: z.array(z.enum(["nvidia", "amd"])).max(2).default([]),
     os: z.array(z.enum(["windows", "linux", "macos"])).max(3).default([]),
+    ports: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]{1,29}$/)).max(8).default([]),
   })
   .strict();
 
@@ -189,8 +192,8 @@ function semanticIssues(m: PackManifest): PackIssue[] {
     if (t.kind === "number" && (t.min > t.max || t.default < t.min || t.default > t.max)) out.push({ code: "bad_default", path: `tunables.${i}.default`, message: "default must lie within min..max" });
   }
   if (new Set(m.tunables.map((t) => t.key)).size !== m.tunables.length) out.push({ code: "dup_tunable", path: "tunables", message: "duplicate tunable key" });
-  if (m.requires && (new Set(m.requires.gpu).size !== m.requires.gpu.length || new Set(m.requires.os).size !== m.requires.os.length)) {
-    out.push({ code: "requires_dup", path: "requires", message: "gpu and os values must not repeat" });
+  if (m.requires && (new Set(m.requires.gpu).size !== m.requires.gpu.length || new Set(m.requires.os).size !== m.requires.os.length || new Set(m.requires.ports).size !== m.requires.ports.length)) {
+    out.push({ code: "requires_dup", path: "requires", message: "gpu, os and ports values must not repeat" });
   }
   if (m.launch) {
     if (m.class !== "hook") out.push({ code: "launch_class", path: "launch", message: "only a hook pack can declare launch" });
