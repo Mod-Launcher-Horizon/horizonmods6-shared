@@ -5,7 +5,22 @@
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit" },
-  "dependencies": { "semver": "^7.7.0", "zod": "^4.0.0" },
-  "devDependencies": { "@types/node": "^24.0.0", "@types/semver": "^7.7.0", "typescript": "^5.9.0", "vitest": "^3.2.0" }
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gen:spdx": "node scripts/gen-spdx.mjs"
+  },
+  "dependencies": {
+    "semver": "^7.7.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/semver": "^7.7.0",
+    "spdx-exceptions": "^2.5.0",
+    "spdx-license-ids": "^3.0.24",
+    "spdx-license-list": "^6.12.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
 }
