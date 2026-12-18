@@ -25,7 +25,7 @@ Errors fail the check. Review notes (`severity: "review"`) pass it and are shown
 
 | Code | Rule |
 |---|---|
-| `licence_spdx` | the licence is not a valid SPDX expression, or uses a deprecated id |
+| `licence_spdx` | the licence is not a valid SPDX expression, or uses a deprecated id. When the text names one licence (`MIT License`, `mit`, `Apache 2.0`), the message ends with "did you mean MIT?" |
 | `code_licence` | a pack with code (entries, `launch`, class `plugin` or `hook`) needs an OSI-approved licence (any branch of OR, every part of AND) |
 | `licence_file` | a `LicenseRef-` licence without `licenceFile` |
 | `source_required` | a pack with code without `source` |

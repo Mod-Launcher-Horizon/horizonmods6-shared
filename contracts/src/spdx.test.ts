@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkPack } from "./pack.js";
-import { isOsiExpr, parseSpdx, spdxIds } from "./spdx.js";
+import { isOsiExpr, parseSpdx, spdxIds, suggestSpdx } from "./spdx.js";
 import { SPDX_DATA } from "./spdx-data.js";
 
 describe("SPDX expressions", () => {
@@ -16,6 +16,18 @@ describe("SPDX expressions", () => {
     const r = parseSpdx(e);
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error).toContain(why);
+  });
+  it.each([
+    ["MIT License", "MIT"], ["mit", "MIT"], ["Apache 2.0", "Apache-2.0"], ["Apache License 2.0", "Apache-2.0"], ["CC BY 4.0", "CC-BY-4.0"], ["the MIT licence", "MIT"],
+  ])("suggests the id for %j", (e, id) => {
+    expect(suggestSpdx(e)).toBe(id);
+    const r = parseSpdx(e);
+    if (!r.ok) expect(r.error).toContain(`did you mean ${id}?`);
+  });
+  it("suggests nothing it cannot tell", () => {
+    expect(suggestSpdx("MIT")).toBeNull();
+    expect(suggestSpdx("my own terms")).toBeNull();
+    expect(suggestSpdx("GPL-3.0")).toBeNull(); // deprecated: the error already names the -only and -or-later forms
   });
   it("tells open-source licences apart, by every part of an AND and any branch of an OR", () => {
     const osi = (e: string) => { const r = parseSpdx(e); if (!r.ok) throw new Error(r.error); return isOsiExpr(r.expr); };

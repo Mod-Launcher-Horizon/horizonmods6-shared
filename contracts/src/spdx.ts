@@ -13,8 +13,34 @@ const EXCEPTIONS = new Set<string>(SPDX_DATA.exceptions);
 const REF_RE = /^LicenseRef-[A-Za-z0-9.-]+$/;
 const TOKEN_RE = /\s*(\(|\)|[A-Za-z0-9.+-]+)/y;
 
-/** Parses and checks an expression; returns it, or the reason it is not a valid SPDX expression. */
+const BY_LOWER = new Map(Object.keys(LICENSES).filter((id) => !DEPRECATED.has(id)).map((id) => [id.toLowerCase(), id] as const));
+
+/**
+ * The one licence id a person most likely meant when they wrote a name instead ("MIT License" → MIT, "mit" → MIT,
+ * "Apache 2.0" → Apache-2.0, "CC BY 4.0" → CC-BY-4.0), or null. Same rules as the Rust twin's `suggest`.
+ */
+export function suggestSpdx(raw: string): string | null {
+  const text = raw.trim();
+  const base = text.replace(/\b(the|license|licence)\b/gi, " ").trim().replace(/\s+/g, " ");
+  for (const c of [text, base]) {
+    if (!c) continue;
+    for (const v of [c, c.replace(/ /g, "-")]) {
+      const id = BY_LOWER.get(v.toLowerCase());
+      if (id && id !== text) return id;
+    }
+  }
+  return null;
+}
+
+/** Parses and checks an expression; returns it, or the reason it is not a valid SPDX expression (with a guess, if any). */
 export function parseSpdx(raw: string): { ok: true; expr: SpdxExpr } | { ok: false; error: string } {
+  const r = parseExact(raw);
+  if (r.ok) return r;
+  const guess = suggestSpdx(raw);
+  return guess ? { ok: false, error: `${r.error}; did you mean ${guess}?` } : r;
+}
+
+function parseExact(raw: string): { ok: true; expr: SpdxExpr } | { ok: false; error: string } {
   const tokens: string[] = [];
   TOKEN_RE.lastIndex = 0;
   const text = raw.trim();
