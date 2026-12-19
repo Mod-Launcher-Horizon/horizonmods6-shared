@@ -12,7 +12,7 @@ Packages and documentation shared by the HorizonMods desktop app and platform. M
 | `fixtures/packs/` | – | valid/invalid `pack.json` samples used by both the TS and Rust validators |
 | `docs/` | – | feature spec (clean-room), architecture, design |
 
-Unofficial community project, not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
+Unofficial community project, not affiliated with or endorsed by any game publisher or developer.
 
 ```sh
 pnpm install && pnpm test && pnpm typecheck

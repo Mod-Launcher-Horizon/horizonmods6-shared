@@ -76,7 +76,7 @@ export type DownloadTicket = z.infer<typeof DownloadTicket>;
 export const ApiError = z.object({ error: z.object({ code: z.string(), message: z.string() }) });
 export type ApiError = z.infer<typeof ApiError>;
 
-/** Atlas: signed table of known GTA VI builds, what each supports and how to start it. */
+/** Atlas: signed table of known game builds, what each supports and how to start it. */
 export const AtlasBuild = z.object({
   id: z.string(),
   exeVersion: z.string(),
@@ -87,7 +87,7 @@ export const AtlasBuild = z.object({
 });
 export const Atlas = z.object({
   schema: z.literal(1),
-  game: z.literal("gta6"),
+  game: z.literal("horizon"),
   issuedAt: z.string(),
   builds: z.array(AtlasBuild),
 });
