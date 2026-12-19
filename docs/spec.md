@@ -3,7 +3,7 @@
 Powstała z analizy 4 repozytoriów ViceMods6 (README, wymagania, ADR-y, drzewo plików, trasy UI/API).
 Opisuje **CO system robi**, własnymi słowami i pod **nowymi nazwami**. Implementacja ma powstawać
 z tego dokumentu, nie z kopiowania/przepisywania plików źródłowych (zasada clean-room).
-Cel: GTA VI na PC. Pomysły i funkcje nie podlegają prawu autorskiemu; kod, teksty, grafiki,
+Cel: gra na PC. Pomysły i funkcje nie podlegają prawu autorskiemu; kod, teksty, grafiki,
 nazwy, układ plików i format paczek – tak. Dlatego wszystko poniżej ma własną nazwę i własny kształt.
 
 ## 0. Zasady unikania „copy-cut"
@@ -13,7 +13,7 @@ nazwy, układ plików i format paczek – tak. Dlatego wszystko poniżej ma wła
 4. Zero zasobów z ViceMods: ikony, ilustracje, logo, fonty, teksty marketingowe, tłumaczenia.
 5. Mody z `vm6-mod` NIE są nasze – mają własne licencje autorów. Nie przenosimy ich do HorizonMods;
    katalog zasilają ich autorzy albo publikujemy tylko to, co mamy prawo.
-6. Nazwa gry tylko opisowo („dla GTA VI"), z zastrzeżeniem, że projekt jest nieoficjalny.
+6. Nazwa gry tylko opisowo („dla gry"), z zastrzeżeniem, że projekt jest nieoficjalny.
 7. Zależności zewnętrzne (Tauri, React, TanStack, Cloudflare, Drizzle) są OK – to publiczne biblioteki.
 
 ## 1. Słownik nazw (ViceMods → HorizonMods)
@@ -47,7 +47,7 @@ nazwy, układ plików i format paczek – tak. Dlatego wszystko poniżej ma wła
 okno i przekazuje deep link), skróty (Ctrl+K paleta, Ctrl+, ustawienia, F5, Alt+←/→), i18n, dostępność
 (WCAG 2.2 AA, reduced motion), ikona w tray (Launch / Launch stock / Open).
 **Onboarding:** logowanie → wykrycie gry → wybór metody wdrożenia → konfiguracja hooków → wyjaśnienie Launch/Stock/Reset.
-**Gra:** wykrywanie instalacji GTA VI w Steam/Epic/Rockstar Launcher (wtyczka na sklep), identyfikacja buildu
+**Gra:** wykrywanie instalacji gry w Steam/Epic/launcher wydawcy (wtyczka na sklep), identyfikacja buildu
 (wersja pliku + hash exe) względem Atlasu, wiele instalacji naraz, wykrywanie patcha gry i banner kompatybilności,
 wykrywanie dryfu plików względem Ledgera, Atlas z cache działający offline (weryfikacja podpisu).
 **Discover:** sekcje sterowane serwerem (wyróżnione, trendy, nowe, zaktualizowane, zgodne z Twoim buildem, per kategoria),
@@ -86,7 +86,7 @@ tokeny CI.
 ## 3. Format paczki `.hzpack` (własny, NIE kopia `.vmod`)
 ZIP zawierający `pack.json` + pliki + dokumentację. Własne pola (przykład nazw): `ident` (`<autor>/<slug>`), `rev` (semver),
 `blurb` (≤160 zn., kredytuje autora oryginału), `credits[]`, `licence`, `class` (`plugin|asset|hook|bundle`), `topics[]`,
-`target{game:"gta6", builds[]}`, `needs[]` (zależności), `clashes[]`, `place[]` (reguły `src → dest`, dest `null` = tylko w paczce),
+`target{game:"horizon", builds[]}`, `needs[]` (zależności), `clashes[]`, `place[]` (reguły `src → dest`, dest `null` = tylko w paczce),
 `entry[]` (punkty wejścia natywne), `tunables[]` (opcje konfiguracji). Paczka `hook` (loader lub launcher) może dodać `launch{exe,args[]}`: `exe` to plik paczki z reguły `place` (dest ≠ null); aplikacja uruchamia go z `args`, a ścieżką gry jako ostatnim argumentem. Inne klasy nie mogą mieć `launch`. Opcjonalne `requires{gpu[],os[]}` (gpu: `nvidia|amd`, os: `windows|linux|macos`; brak lub pusta lista = dowolny) mówi, dla czego paczka jest zrobiona (np. cache shaderów pod jednego producenta); aplikacja ostrzega, ale nie blokuje. Walidator w Rust (WASM na platformie) – nowy, własny schemat.
 
 ## 4. Platforma webowa (Cloudflare Workers)
@@ -107,7 +107,7 @@ przypięty submoduł (wzorzec z ViceMods warto zachować jako PRAKTYKĘ, nie kod
 ## 6. Sugestie (usprawnienia ponad oryginał)
 1. **Logowanie opcjonalne** – oryginał blokuje aplikację bez konta; u nas konto tylko do społeczności/Workshopu, biblioteka i Launch offline bez logowania.
 2. **Jedno kliknięcie „Safe Launch"** – automatyczny bisect: wyłącza połowę modów, gdy gra się wywala, i wskazuje winowajcę.
-3. **Snapshoty save'ów GTA VI** przed każdym Launch (cofnięcie zepsutego zapisu).
+3. **Snapshoty save'ów gry** przed każdym Launch (cofnięcie zepsutego zapisu).
 4. **Skan zgodności po patchu gry** – po aktualizacji gry app sam sprawdza, które mody przeżyły (Atlas + testy sygnatur).
 5. **Ledger podpisany + eksport** – łatwe zgłaszanie błędów („tak wyglądał mój stan").
 6. **Bundles z kodem 6 znaków** do wklejenia w grze/Discordzie.

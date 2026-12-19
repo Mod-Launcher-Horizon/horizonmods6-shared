@@ -143,7 +143,7 @@ export const PackManifest = z
     licence: z.string().min(1).max(60),
     class: PackClass,
     topics: z.array(z.string().regex(/^[a-z0-9-]{2,24}$/)).max(12).default([]),
-    target: z.object({ game: z.literal("gta6"), builds: z.array(z.string().regex(BUILD_RE)).min(1) }),
+    target: z.object({ game: z.literal("horizon"), builds: z.array(z.string().regex(BUILD_RE)).min(1) }),
     needs: z.array(z.object({ ident: z.string().regex(IDENT_RE), range })).default([]),
     clashes: z.array(z.string().regex(IDENT_RE)).default([]),
     place: z.array(Place).default([]),

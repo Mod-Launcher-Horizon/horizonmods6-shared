@@ -30,7 +30,7 @@ Identity comes from the neon **H-orbit logo** (`brand/logo-master.png`): violet 
 - "Load horizon" bar: loadout health as segments (mint on, amber clash, muted off).
 
 ## Typography
-Sora (display), Manrope (body), JetBrains Mono (labels). Do not use Pricedown or any Rockstar asset, logo or font. Write "GTA VI" descriptively only, never as part of the product name.
+Sora (display), Manrope (body), JetBrains Mono (labels). Do not use Pricedown or any publisher asset, logo or font. Write "the game" descriptively only, never as part of the product name.
 
 ## Process notes
 - Mockups were iterated four times in Claude Design; the user rejected "vibecoded" looks (rainbow palettes, retro, gimmicks) in favour of one harmonious hue family.
