@@ -55,7 +55,7 @@ const Launch = z.object({ exe: relPath, args: z.array(z.string().min(1).max(200)
 /**
  * What a pack is made for, e.g. a shader cache built for one graphics vendor. Absent or an empty list = any. The app warns
  * (it does not refuse) when this computer does not match. `ports` names the game ports the pack works with, by their short
- * lower-case name (kelvaroq, darner, ...); a person running another port gets the warning. The names are not a fixed list, so a
+ * lower-case name (larp, pengvin, ...); a person running another port gets the warning. The names are not a fixed list, so a
  * new port needs no change here.
  */
 const Requires = z
