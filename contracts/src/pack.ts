@@ -8,11 +8,22 @@ export const IDENT_RE = /^[a-z0-9][a-z0-9-]{1,38}\/[a-z0-9][a-z0-9-]{1,48}$/;
 export const BUILD_RE = /^\d+(\.\d+){1,3}$/;
 export const DEST_ROOT = "game:/horizon/";
 
-/** A relative path with no traversal, drive letters or backslashes. */
+/** A relative path with no traversal, drive letters or backslashes, made only of names Windows can store. */
 export function isSafeRelPath(raw: string): boolean {
   const p = raw.endsWith("/") ? raw.slice(0, -1) : raw; // one trailing slash marks a directory
   if (!p || p.startsWith("/") || p.includes("\\") || /^[a-zA-Z]:/.test(p) || p.includes("\0")) return false;
-  return p.split("/").every((seg) => seg !== ".." && seg !== "");
+  return p.split("/").every((seg) => seg !== ".." && seg !== "" && isWindowsName(seg));
+}
+
+/**
+ * A name Windows can store: no trailing dot or space, none of <>:"|?* or control characters, and not a
+ * device name (con, prn, aux, nul, com1-9, lpt1-9, with or without an extension). The launcher's SafePath
+ * (hz-apply) refuses anything else, so a pack breaking this could be published but never installed.
+ * "." alone stays allowed as before; ".." is refused by the caller.
+ */
+export function isWindowsName(seg: string): boolean {
+  if (seg === ".") return true;
+  return !/[. ]$|[\p{Cc}<>:"|?*]/u.test(seg) && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(seg);
 }
 
 const relPath = z.string().refine(isSafeRelPath, "must be a safe relative path");
