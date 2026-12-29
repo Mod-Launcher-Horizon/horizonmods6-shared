@@ -2,7 +2,7 @@
 // Rust twin: hz-pack in horizonmods6-app. Both are tested against fixtures/packs.
 import semver from "semver";
 import { z } from "zod";
-import { isOsiExpr, parseSpdx, spdxIds, type SpdxExpr } from "./spdx.js";
+import { parseSpdx, spdxIds, type SpdxExpr } from "./spdx.js";
 
 export const IDENT_RE = /^[a-z0-9][a-z0-9-]{1,38}\/[a-z0-9][a-z0-9-]{1,48}$/;
 export const BUILD_RE = /^\d+(\.\d+){1,3}$/;
@@ -245,18 +245,17 @@ function v2Issues(m: PackManifest): PackIssue[] {
   const err = (code: string, path: string, message: string) => out.push({ code, path, message });
   const review = (code: string, path: string, message: string) => out.push({ code, path, message, severity: "review" });
 
-  // Licence: a valid SPDX expression; code needs an open-source (OSI-approved) one.
+  // Licence: a valid SPDX expression, which may be the creator's own (LicenseRef-) for code too: publishing the source is a choice.
   const lic = parseSpdx(m.licence);
   let licExpr: SpdxExpr | null = null;
   if (!lic.ok) err("licence_spdx", "licence", `not a valid SPDX licence expression: ${lic.error}`);
   else licExpr = lic.expr;
   const code = m.entry.length > 0 || m.class === "plugin" || m.class === "hook" || m.launch !== undefined;
-  if (licExpr && code && !isOsiExpr(licExpr)) err("code_licence", "licence", "a pack with code needs an open-source (OSI-approved) licence; CC licences and LicenseRef do not qualify");
   if (licExpr && spdxIds(licExpr).some((id) => id.startsWith("LicenseRef-")) && !m.licenceFile) err("licence_file", "licenceFile", "a LicenseRef licence needs licenceFile, the file in the pack with its text");
 
-  // Source and build: every pack with code says where its source is and how the binaries were built.
+  // Source and build: a pack that names its source says how the binaries were built. Without a source it is closed source.
   const build = m.source?.build;
-  if (code && !m.source) err("source_required", "source", "a pack with code needs source: the public repository and commit it was built from");
+  if (code && !m.source) review("closed_source", "source", "the code has no public source: nobody can read what it does, so test it with extra care");
   if (m.entry.length > 0 && m.source && !build) err("pulse_build", "source.build", "a pack with entries needs source.build: how the binaries were built");
   if (build && !build.reproducible && !build.attestation) err("pulse_provenance", "source.build", "a build that is not reproducible needs an attestation");
   if (build?.attestation && !build.workflow) err("attest_workflow", "source.build.workflow", "an attested build names the workflow that built it");
@@ -268,7 +267,7 @@ function v2Issues(m: PackManifest): PackIssue[] {
       if (!entryFiles.has(o.file) && o.file !== m.launch?.exe) err("output_unknown", `source.build.outputs.${i}.file`, `${o.file} is not an entry or the launch program`);
     }
   }
-  if (m.launch && !outputs.has(m.launch.exe)) err("launch_unlisted", "launch.exe", `${m.launch.exe} must be listed in source.build.outputs`);
+  if (m.launch && m.source && !outputs.has(m.launch.exe)) err("launch_unlisted", "launch.exe", `${m.launch.exe} must be listed in source.build.outputs`);
 
   // Entries: native code only, and the kind matches the file.
   for (const [i, e] of m.entry.entries()) {

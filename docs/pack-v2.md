@@ -26,9 +26,7 @@ Errors fail the check. Review notes (`severity: "review"`) pass it and are shown
 | Code | Rule |
 |---|---|
 | `licence_spdx` | the licence is not a valid SPDX expression, or uses a deprecated id. When the text names one licence (`MIT License`, `mit`, `Apache 2.0`), the message ends with "did you mean MIT?" |
-| `code_licence` | a pack with code (entries, `launch`, class `plugin` or `hook`) needs an OSI-approved licence (any branch of OR, every part of AND) |
 | `licence_file` | a `LicenseRef-` licence without `licenceFile` |
-| `source_required` | a pack with code without `source` |
 | `pulse_build` | a pack with entries without `source.build` |
 | `pulse_provenance` | a build that is neither reproducible nor attested |
 | `attest_workflow` | an attested build without `workflow` |
@@ -43,6 +41,7 @@ Errors fail the check. Review notes (`severity: "review"`) pass it and are shown
 | `reuse_nd` | a modified no-derivatives work without `permission` |
 | `copyleft_conflict` | a GPL, AGPL or CC-BY-SA work in a pack under a licence its table does not allow |
 | `blurb_credit` | as before, but a name must be a whole word ("Ann" does not match "Annual") |
+| `closed_source` (review) | a pack with code (entries, `launch`, class `plugin` or `hook`) without `source`. Allowed: publishing the source is the creator's choice |
 | `network_declared` (review) | `features.network` is true |
 | `reuse_nc` (review) | a non-commercial reuse |
 | `copyleft_unknown` (review) | a copyleft reuse whose pair with the pack's licence is not in the table |
