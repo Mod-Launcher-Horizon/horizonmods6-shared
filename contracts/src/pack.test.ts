@@ -20,8 +20,8 @@ describe("checkPack fixtures", () => {
 });
 
 describe("links to what a mod needs from elsewhere", () => {
-  it("takes https links to the four code hosts and nothing that only looks like them", () => {
-    for (const ok of ["https://github.com/letilav0/VISE", "https://gitlab.com/a/b/-/releases", "https://codeberg.org/a/b", "https://radicle.network/nodes/x/rad%3Az2"]) expect([ok, EXTERNAL_URL_RE.test(ok)]).toEqual([ok, true]);
-    for (const no of ["http://github.com/a/b", "https://github.com.evil.example/a", "https://evil.example/?u=https://github.com/a", "https://user@github.com/a", "https://github.com:8443/a", "https://GitHub.com/a", "javascript:alert(1)", "https://github.com/a b", "https://github.com\\@evil.example/a"]) expect([no, EXTERNAL_URL_RE.test(no)]).toEqual([no, false]);
+  it("takes https links to the listed code hosts and nothing that only looks like them", () => {
+    for (const ok of ["https://github.com/letilav0/VISE", "https://gitlab.com/a/b/-/releases", "https://codeberg.org/a/b", "https://git.gtahub.st/a/b", "https://radicle.network/nodes/x/rad%3Az2"]) expect([ok, EXTERNAL_URL_RE.test(ok)]).toEqual([ok, true]);
+    for (const no of ["http://github.com/a/b", "https://github.com.evil.example/a", "https://evil.example/?u=https://github.com/a", "https://user@github.com/a", "https://github.com:8443/a", "https://GitHub.com/a", "javascript:alert(1)", "https://gtahub.st/a", "https://git.gtahub.st.evil.example/a", "https://github.com/a b", "https://github.com\\@evil.example/a"]) expect([no, EXTERNAL_URL_RE.test(no)]).toEqual([no, false]);
   });
 });

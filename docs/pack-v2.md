@@ -13,7 +13,7 @@ Validators: `contracts/src/pack.ts` (TypeScript) and `hz-pack` in horizonmods6-a
 | `reuses` | `[{ name, ident?, url, author, licence, files?, modified?, permission? }]`: other people's work in the pack |
 | `permissions` | `hook`, `memory.read`, `memory.write`, `frame`, `menu`: shown to players |
 | `features` | `{ menu?, spawns?, playerState?, economy?, network? }`: shown to players; `network` is always reviewed |
-| `externalNeeds` | `[{ name, url, version?, note? }]`, at most 8: what the mod needs from outside HorizonMods. `url` is https on github.com, gitlab.com, codeberg.org, app.radicle.xyz or radicle.network. Players are warned, never blocked |
+| `externalNeeds` | `[{ name, url, version?, note? }]`, at most 8: what the mod needs from outside HorizonMods. `url` is https on github.com, gitlab.com, codeberg.org, app.radicle.xyz, radicle.network or git.gtahub.st. Players are warned, never blocked |
 | `provides` | `pulse-1`, `asi-loader`: loader contracts a hook pack offers |
 | `entry[].kind` | `pulse` (a `.dll`) or `asi` (an `.asi`); `script` is refused |
 

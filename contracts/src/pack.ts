@@ -84,16 +84,16 @@ const sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 const SOURCE_HOSTS = new Set(["github.com", "gitlab.com", "codeberg.org"]);
 
 /** Where something a mod needs from outside HorizonMods may be fetched. Few on purpose: a link here is what a player will download. */
-export const EXTERNAL_HOSTS = ["github.com", "gitlab.com", "codeberg.org", "app.radicle.xyz", "radicle.network"] as const;
+export const EXTERNAL_HOSTS = ["github.com", "gitlab.com", "codeberg.org", "app.radicle.xyz", "radicle.network", "git.gtahub.st"] as const;
 /** https on one of EXTERNAL_HOSTS, written out: no other scheme, sign-in name, port or look-alike host. */
-export const EXTERNAL_URL_RE = /^https:\/\/(github\.com|gitlab\.com|codeberg\.org|app\.radicle\.xyz|radicle\.network)\/[A-Za-z0-9._~%!$&'()*+,;=:@\/?#-]+$/;
+export const EXTERNAL_URL_RE = /^https:\/\/(github\.com|gitlab\.com|codeberg\.org|app\.radicle\.xyz|radicle\.network|git\.gtahub\.st)\/[A-Za-z0-9._~%!$&'()*+,;=:@\/?#-]+$/;
 /** One line of plain text: no control characters and nothing that turns or hides what is read. */
 const PLAIN_RE = /^[^\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+$/;
 const plain = (max: number) => z.string().min(1).max(max).regex(PLAIN_RE, "must be one line of plain text");
 
 /** Something the mod needs that HorizonMods does not offer, e.g. a script extender. The player fetches it; nobody here checked it. */
 const ExternalNeed = z
-  .object({ name: plain(60), url: z.string().max(200).regex(EXTERNAL_URL_RE, "must be an https link to GitHub, GitLab, Codeberg or Radicle"), version: plain(30).optional(), note: plain(200).optional() })
+  .object({ name: plain(60), url: z.string().max(200).regex(EXTERNAL_URL_RE, "must be an https link to GitHub, GitLab, Codeberg, Radicle or git.gtahub.st"), version: plain(30).optional(), note: plain(200).optional() })
   .strict();
 export type ExternalNeed = z.infer<typeof ExternalNeed>;
 
