@@ -83,6 +83,22 @@ export const COMMIT_RE = /^[0-9a-f]{40}$/;
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 const SOURCE_HOSTS = new Set(["github.com", "gitlab.com", "codeberg.org"]);
 
+/** Where something a mod needs from outside HorizonMods may be fetched. Few on purpose: a link here is what a player will download. */
+export const EXTERNAL_HOSTS = ["github.com", "gitlab.com", "codeberg.org", "app.radicle.xyz", "radicle.network", "git.gtahub.st"] as const;
+/** https on one of EXTERNAL_HOSTS, written out: no other scheme, sign-in name, port or look-alike host. */
+export const EXTERNAL_URL_RE = /^https:\/\/(github\.com|gitlab\.com|codeberg\.org|app\.radicle\.xyz|radicle\.network|git\.gtahub\.st)\/[A-Za-z0-9._~%!$&'()*+,;=:@\/?#-]+$/;
+/** A "." or ".." path segment, also written as %2e: the browser folds it away, so the link would open another place than it reads. */
+export const DOT_SEGMENT_RE = /\/(\.|%2e){1,2}(?=[\/?#]|$)/i;
+/** One line of plain text: no control characters and nothing that turns, hides or takes no room. */
+const PLAIN_RE = /^[^\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u200b-\u200f\u2028-\u202e\u2060-\u2069\u3164\ufeff\uffa0\u{e0000}-\u{e007f}]+$/u;
+const plain = (max: number) => z.string().min(1).max(max).regex(PLAIN_RE, "must be one line of plain text").refine((s) => /[\p{L}\p{N}]/u.test(s), "needs a letter or a digit");
+
+/** Something the mod needs that HorizonMods does not offer, e.g. a script extender. The player fetches it; nobody here checked it. */
+const ExternalNeed = z
+  .object({ name: plain(60), url: z.string().max(200).regex(EXTERNAL_URL_RE, "must be an https link to GitHub, GitLab, Codeberg, Radicle or git.gtahub.st").refine((u) => !DOT_SEGMENT_RE.test(u), "must not have . or .. in its path"), version: plain(30).optional(), note: plain(200).optional() })
+  .strict();
+export type ExternalNeed = z.infer<typeof ExternalNeed>;
+
 /** How the shipped binaries were built from `source.commit`, so reviewers and players can check them against the source. */
 const Build = z
   .object({
@@ -168,6 +184,7 @@ export const PackManifest = z
     permissions: z.array(Permission).max(5).optional(),
     features: Features.optional(),
     provides: z.array(z.enum(["pulse-1", "asi-loader"])).max(2).optional(),
+    externalNeeds: z.array(ExternalNeed).max(8).optional(),
   })
   .strict();
 export type PackManifest = z.infer<typeof PackManifest>;
@@ -215,7 +232,7 @@ function semanticIssues(m: PackManifest): PackIssue[] {
   return out;
 }
 
-const V2_FIELDS = ["source", "licenceFile", "reuses", "permissions", "features", "provides"] as const;
+const V2_FIELDS = ["source", "licenceFile", "reuses", "permissions", "features", "provides", "externalNeeds"] as const;
 
 /**
  * Which pack licences may include a copyleft work (the work's licence → allowed pack licences). Small and explicit on
@@ -279,6 +296,8 @@ function v2Issues(m: PackManifest): PackIssue[] {
   // Hooks.
   if (m.provides && m.provides.length > 0 && m.class !== "hook") err("provides_hook_only", "provides", "only a hook pack can provide a loader contract");
   if (m.class === "hook" && !m.launch && !(m.provides && m.provides.length > 0)) err("provides_hook_only", "launch", "a hook pack must declare launch, provides, or both");
+
+  if (m.externalNeeds?.length) review("external_needs", "externalNeeds", "open every link: players are sent there, so it must be what its name says");
 
   // Behaviour: what the code does is declared, and the menu switch matches the permission.
   const perms = m.permissions ?? [];

@@ -32,6 +32,14 @@ export const ModVersion = z.object({
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   publishedAt: z.string(),
   status: VersionStatus,
+  /** What this version itself needs (the mod page says it for the newest only): asked about when an older or test version is got. */
+  requires: z
+    .object({
+      needs: z.array(z.object({ ident: z.string(), range: z.string() })),
+      externalNeeds: z.array(z.object({ name: z.string(), url: z.string(), version: z.string().optional(), note: z.string().optional() })).optional(),
+      closedSource: z.boolean().optional(),
+    })
+    .optional(),
 });
 export type ModVersion = z.infer<typeof ModVersion>;
 
@@ -44,6 +52,8 @@ export const ModDetail = ModSummary.extend({
   permissions: z.array(z.string()).optional(),
   features: z.record(z.string(), z.boolean()).optional(),
   source: z.object({ repo: z.string(), commit: z.string() }).optional(),
+  /** What the mod needs from outside HorizonMods: links its creator gave and a moderator opened. */
+  externalNeeds: z.array(z.object({ name: z.string(), url: z.string(), version: z.string().optional(), note: z.string().optional() })).optional(),
 });
 export type ModDetail = z.infer<typeof ModDetail>;
 
