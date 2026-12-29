@@ -25,3 +25,13 @@ describe("links to what a mod needs from elsewhere", () => {
     for (const no of ["http://github.com/a/b", "https://github.com.evil.example/a", "https://evil.example/?u=https://github.com/a", "https://user@github.com/a", "https://github.com:8443/a", "https://GitHub.com/a", "javascript:alert(1)", "https://gtahub.st/a", "https://git.gtahub.st.evil.example/a", "https://github.com/a b", "https://github.com\\@evil.example/a"]) expect([no, EXTERNAL_URL_RE.test(no)]).toEqual([no, false]);
   });
 });
+
+describe("what an outside requirement may say", () => {
+  const pack = (need: object) => checkPack({ ...JSON.parse(readFileSync(join(dir, "valid", "v2-external-needs.json"), "utf8")), externalNeeds: [{ name: "VISE", url: "https://github.com/a/b", ...need }] }).ok;
+  it("has no path that folds away and no name nobody can see", () => {
+    expect(pack({})).toBe(true);
+    expect(pack({ url: "https://github.com/a/b/.github/x..y" })).toBe(true);
+    for (const url of ["https://github.com/letilav0/VISE/../../evil/VISE", "https://github.com/a/%2e%2E/b", "https://github.com/a/./b", "https://github.com/a/.."]) expect([url, pack({ url })]).toEqual([url, false]);
+    for (const name of ["   ", "\u3164", "VI\u061cSE", "VISE\u{e0041}", "---"]) expect([name, pack({ name })]).toEqual([name, false]);
+  });
+});

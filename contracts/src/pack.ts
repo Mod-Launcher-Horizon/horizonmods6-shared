@@ -87,13 +87,15 @@ const SOURCE_HOSTS = new Set(["github.com", "gitlab.com", "codeberg.org"]);
 export const EXTERNAL_HOSTS = ["github.com", "gitlab.com", "codeberg.org", "app.radicle.xyz", "radicle.network", "git.gtahub.st"] as const;
 /** https on one of EXTERNAL_HOSTS, written out: no other scheme, sign-in name, port or look-alike host. */
 export const EXTERNAL_URL_RE = /^https:\/\/(github\.com|gitlab\.com|codeberg\.org|app\.radicle\.xyz|radicle\.network|git\.gtahub\.st)\/[A-Za-z0-9._~%!$&'()*+,;=:@\/?#-]+$/;
-/** One line of plain text: no control characters and nothing that turns or hides what is read. */
-const PLAIN_RE = /^[^\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+$/;
-const plain = (max: number) => z.string().min(1).max(max).regex(PLAIN_RE, "must be one line of plain text");
+/** A "." or ".." path segment, also written as %2e: the browser folds it away, so the link would open another place than it reads. */
+export const DOT_SEGMENT_RE = /\/(\.|%2e){1,2}(?=[\/?#]|$)/i;
+/** One line of plain text: no control characters and nothing that turns, hides or takes no room. */
+const PLAIN_RE = /^[^\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u200b-\u200f\u2028-\u202e\u2060-\u2069\u3164\ufeff\uffa0\u{e0000}-\u{e007f}]+$/u;
+const plain = (max: number) => z.string().min(1).max(max).regex(PLAIN_RE, "must be one line of plain text").refine((s) => /[\p{L}\p{N}]/u.test(s), "needs a letter or a digit");
 
 /** Something the mod needs that HorizonMods does not offer, e.g. a script extender. The player fetches it; nobody here checked it. */
 const ExternalNeed = z
-  .object({ name: plain(60), url: z.string().max(200).regex(EXTERNAL_URL_RE, "must be an https link to GitHub, GitLab, Codeberg, Radicle or git.gtahub.st"), version: plain(30).optional(), note: plain(200).optional() })
+  .object({ name: plain(60), url: z.string().max(200).regex(EXTERNAL_URL_RE, "must be an https link to GitHub, GitLab, Codeberg, Radicle or git.gtahub.st").refine((u) => !DOT_SEGMENT_RE.test(u), "must not have . or .. in its path"), version: plain(30).optional(), note: plain(200).optional() })
   .strict();
 export type ExternalNeed = z.infer<typeof ExternalNeed>;
 
