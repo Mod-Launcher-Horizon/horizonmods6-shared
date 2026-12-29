@@ -13,6 +13,7 @@ Validators: `contracts/src/pack.ts` (TypeScript) and `hz-pack` in horizonmods6-a
 | `reuses` | `[{ name, ident?, url, author, licence, files?, modified?, permission? }]`: other people's work in the pack |
 | `permissions` | `hook`, `memory.read`, `memory.write`, `frame`, `menu`: shown to players |
 | `features` | `{ menu?, spawns?, playerState?, economy?, network? }`: shown to players; `network` is always reviewed |
+| `externalNeeds` | `[{ name, url, version?, note? }]`, at most 8: what the mod needs from outside HorizonMods. `url` is https on github.com, gitlab.com, codeberg.org, app.radicle.xyz or radicle.network. Players are warned, never blocked |
 | `provides` | `pulse-1`, `asi-loader`: loader contracts a hook pack offers |
 | `entry[].kind` | `pulse` (a `.dll`) or `asi` (an `.asi`); `script` is refused |
 
@@ -42,6 +43,7 @@ Errors fail the check. Review notes (`severity: "review"`) pass it and are shown
 | `copyleft_conflict` | a GPL, AGPL or CC-BY-SA work in a pack under a licence its table does not allow |
 | `blurb_credit` | as before, but a name must be a whole word ("Ann" does not match "Annual") |
 | `closed_source` (review) | a pack with code (entries, `launch`, class `plugin` or `hook`) without `source`. Allowed: publishing the source is the creator's choice |
+| `external_needs` (review) | the pack sends players to links outside HorizonMods |
 | `network_declared` (review) | `features.network` is true |
 | `reuse_nc` (review) | a non-commercial reuse |
 | `copyleft_unknown` (review) | a copyleft reuse whose pair with the pack's licence is not in the table |

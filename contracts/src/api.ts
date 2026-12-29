@@ -44,6 +44,8 @@ export const ModDetail = ModSummary.extend({
   permissions: z.array(z.string()).optional(),
   features: z.record(z.string(), z.boolean()).optional(),
   source: z.object({ repo: z.string(), commit: z.string() }).optional(),
+  /** What the mod needs from outside HorizonMods: links its creator gave and a moderator opened. */
+  externalNeeds: z.array(z.object({ name: z.string(), url: z.string(), version: z.string().optional(), note: z.string().optional() })).optional(),
 });
 export type ModDetail = z.infer<typeof ModDetail>;
 
