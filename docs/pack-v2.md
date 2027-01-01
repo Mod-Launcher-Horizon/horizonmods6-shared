@@ -1,6 +1,7 @@
 # `pack.json` schema 2
 
 A pack opts in with `"schema": 2`. Without it the schema 1 rules apply unchanged, and the new fields are refused (`needs_schema_2`).
+In both schemas a field nobody knows is refused, also inside `credits`, `needs`, `place`, `entry`, `tunables` and the other lists.
 Validators: `contracts/src/pack.ts` (TypeScript) and `hz-pack` in horizonmods6-app (Rust), both tested against `fixtures/packs`.
 
 ## New fields (all optional)
