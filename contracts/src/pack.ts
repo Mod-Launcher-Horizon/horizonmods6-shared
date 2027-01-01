@@ -288,7 +288,8 @@ function v2Issues(m: PackManifest): PackIssue[] {
 
   // Entries: native code only, and the kind matches the file.
   for (const [i, e] of m.entry.entries()) {
-    const ext = e.file.toLowerCase().slice(e.file.lastIndexOf(".") + 1);
+    // cut first: the small form of some letters ("İ") is longer, and the place of the dot would move
+    const ext = e.file.slice(e.file.lastIndexOf(".") + 1).toLowerCase();
     if (e.kind === "script") err("entry_script", `entry.${i}.kind`, "scripts are not supported; entries are native DLLs (pulse) or ASI plugins (asi)");
     else if ((e.kind === "pulse" && ext !== "dll" && ext !== "so") || (e.kind === "asi" && ext !== "asi")) err("entry_ext", `entry.${i}.file`, e.kind === "pulse" ? "a pulse entry must be a .dll file (.so for a Linux port such as PengVIn)" : "an asi entry must be a .asi file");
   }
