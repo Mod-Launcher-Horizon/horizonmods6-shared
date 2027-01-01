@@ -37,7 +37,7 @@ const Credit = z.object({
   who: z.string().min(1).max(80),
   role: z.string().min(1).max(80),
   link: z.url().optional(),
-});
+}).strict();
 
 const Place = z.object({
   src: relPath,
@@ -46,15 +46,15 @@ const Place = z.object({
     .string()
     .nullable()
     .refine((d) => d === null || (d.startsWith(DEST_ROOT) && isSafeRelPath(d.slice(DEST_ROOT.length))), `must be null or start with ${DEST_ROOT}`),
-});
+}).strict();
 
 const Tunable = z.discriminatedUnion("kind", [
-  z.object({ key: z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), label: z.string().min(1).max(60), kind: z.literal("toggle"), default: z.boolean() }),
-  z.object({ key: z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), label: z.string().min(1).max(60), kind: z.literal("number"), default: z.number(), min: z.number(), max: z.number() }),
+  z.object({ key: z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), label: z.string().min(1).max(60), kind: z.literal("toggle"), default: z.boolean() }).strict(),
+  z.object({ key: z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), label: z.string().min(1).max(60), kind: z.literal("number"), default: z.number(), min: z.number(), max: z.number() }).strict(),
   z.object({
     key: z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), label: z.string().min(1).max(60), kind: z.literal("choice"),
     choices: z.array(z.string().min(1)).min(2), default: z.string(),
-  }),
+  }).strict(),
 ]);
 
 /**
@@ -159,6 +159,7 @@ const Features = z
   })
   .strict();
 
+/** A field nobody knows is refused at every depth, as the launcher does: a pack with one could be published but never installed. */
 export const PackManifest = z
   .object({
     schema: z.literal(2).optional(),
@@ -170,11 +171,11 @@ export const PackManifest = z
     licence: z.string().min(1).max(60),
     class: PackClass,
     topics: z.array(z.string().regex(/^[a-z0-9-]{2,24}$/)).max(12).default([]),
-    target: z.object({ game: z.literal("horizon"), builds: z.array(z.string().regex(BUILD_RE)).min(1) }),
-    needs: z.array(z.object({ ident: z.string().regex(IDENT_RE), range })).default([]),
+    target: z.object({ game: z.literal("horizon"), builds: z.array(z.string().regex(BUILD_RE)).min(1) }).strict(),
+    needs: z.array(z.object({ ident: z.string().regex(IDENT_RE), range }).strict()).default([]),
     clashes: z.array(z.string().regex(IDENT_RE)).default([]),
     place: z.array(Place).default([]),
-    entry: z.array(z.object({ file: relPath, kind: z.enum(["pulse", "script", "asi"]) })).default([]),
+    entry: z.array(z.object({ file: relPath, kind: z.enum(["pulse", "script", "asi"]) }).strict()).default([]),
     tunables: z.array(Tunable).default([]),
     launch: Launch.optional(),
     requires: Requires.optional(),

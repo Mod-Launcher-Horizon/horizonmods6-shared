@@ -19,6 +19,28 @@ describe("checkPack fixtures", () => {
   });
 });
 
+describe("fields nobody knows", () => {
+  it("are refused at every depth, as the launcher refuses them", () => {
+    const read = (f: string) => JSON.parse(readFileSync(join(dir, "valid", f), "utf8"));
+    const objects = (v: unknown, path: string[] = []): string[][] => (v !== null && typeof v === "object" ? [...(Array.isArray(v) ? [] : [path]), ...Object.entries(v).flatMap(([k, x]) => objects(x, [...path, k]))] : []);
+    const seen = new Set<string>();
+    const tunables = [{ key: "a", label: "A", kind: "toggle", default: true }, { key: "b", label: "B", kind: "number", default: 1, min: 0, max: 2 }, { key: "c", label: "C", kind: "choice", choices: ["x", "y"], default: "x" }];
+    for (const f of readdirSync(join(dir, "valid"))) {
+      const base = { ...read(f), tunables, credits: read(f).credits.map((c: object) => ({ ...c })) };
+      expect(checkPack(base).ok).toBe(true);
+      for (const path of objects(base)) {
+        const pack = structuredClone(base);
+        let at = pack;
+        for (const k of path) at = at[k];
+        at.extra = 1;
+        seen.add(path.filter((k) => !/^\d+$/.test(k)).join("."));
+        expect([f, path.join("."), checkPack(pack).ok]).toEqual([f, path.join("."), false]);
+      }
+    }
+    for (const part of ["", "credits", "target", "needs", "place", "entry", "tunables", "launch", "requires", "source", "source.build", "source.build.outputs", "reuses", "features", "externalNeeds"]) expect([...seen]).toContain(part);
+  });
+});
+
 describe("links to what a mod needs from elsewhere", () => {
   it("takes https links to the listed code hosts and nothing that only looks like them", () => {
     for (const ok of ["https://github.com/letilav0/VISE", "https://gitlab.com/a/b/-/releases", "https://codeberg.org/a/b", "https://git.gtahub.st/a/b", "https://radicle.network/nodes/x/rad%3Az2"]) expect([ok, EXTERNAL_URL_RE.test(ok)]).toEqual([ok, true]);

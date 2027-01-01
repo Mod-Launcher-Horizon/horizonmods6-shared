@@ -77,7 +77,7 @@ function parseExact(raw: string): { ok: true; expr: SpdxExpr } | { ok: false; er
     const ref = REF_RE.test(id);
     if (!ref) {
       if (DEPRECATED.has(id)) fail(`${id} is a deprecated SPDX id; use the -only or -or-later form`);
-      if (!(id in LICENSES)) fail(`${id} is not an SPDX licence id (ids are case-sensitive)`);
+      if (!Object.hasOwn(LICENSES, id)) fail(`${id} is not an SPDX licence id (ids are case-sensitive)`);
     } else if (plus) fail("a LicenseRef cannot have +");
     let exception: string | null = null;
     if (tokens[i] === "WITH") {
